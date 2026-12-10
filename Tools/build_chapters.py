@@ -80,10 +80,12 @@ def build(name, cfg):
         placed[lab]=act
         if 'mode1' in ex:
             sx,sy=ex['mode1']
-            setp(act,{'Mode':1,'GlowMax':2500.0})
+            # slab size goes through PlatformScale (applied by the construction script):
+            # a per-instance Mesh RelativeScale3D override only kept its X after a save/reload
+            setp(act,{'Mode':1,'GlowMax':2500.0,'PlatformScale':{'x':sx,'y':sy,'z':0.15}})
             for c in X(A,'get_components', actor=act):
                 if c['refPath'].endswith('.Mesh'):
-                    setp(c,{'RelativeScale3D':{'x':sx,'y':sy,'z':0.15},'OverrideMaterials':[{'refPath':'/Game/DrownedGrove/Materials/MI_MothPath.MI_MothPath'}]})
+                    setp(c,{'OverrideMaterials':[{'refPath':'/Game/DrownedGrove/Materials/MI_MothPath.MI_MothPath'}]})
     for lab,cls,loc,ex in cfg['items']:
         props=dict(ex.get('props',{}))
         for k,v in list(props.items()):

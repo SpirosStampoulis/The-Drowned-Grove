@@ -1,4 +1,4 @@
-import json, math
+﻿import json, math
 # Ch1 shore: Megascans prop dressing (no collision, gameplay unchanged).
 # Run through the Unreal MCP execute_tool_script twice: MODE='build', then a separate call with MODE='reapply'
 # (the editor drops one instance per newly created instanced-mesh component after the first call).
@@ -89,6 +89,10 @@ def find(label):
     for a in T('scene.SceneTools.find_actors', name=label, tag='', collision_channels=[]):
         if T('actor.ActorTools.get_label', actor=a) == label: return a
 NOCOL = {'collisionProfileName': 'NoCollision', 'collisionEnabled': 'NoCollision'}
+BLOCK = {'collisionProfileName': 'BlockAll', 'collisionEnabled': 'QueryAndPhysics'}
+# solid upright props the kid can reach (lane depth is +-110) block; flat debris and far dressing don't
+SOLID = {'Stake', 'Barrel', 'Bucket', 'Stump', 'Door'}
+def col(name): return BLOCK if name in SOLID else NOCOL
 def run():
     L = layout(Rnd(4242))
     out = {}
@@ -97,7 +101,7 @@ def run():
         for name, inst in L.items():
             c = {'refPath': a['refPath'] + '.' + name}
             SETP(c, {'PerInstanceSMData': []})
-            SETP(c, {'PerInstanceSMData': inst}); out[name] = len(inst)
+            SETP(c, {'PerInstanceSMData': inst, 'BodyInstance': col(name)}); out[name] = len(inst)
         T('asset.AssetTools.save_assets', asset_paths=[])
         return out
     old = find('Dress_Props')
@@ -107,7 +111,7 @@ def run():
     T('scene.SceneTools.set_actor_folder', actor=a, folder_path='Env')
     for name, inst in L.items():
         c = T('actor.ActorTools.add_component', owner=a, component_type={'refPath': '/Script/Engine.InstancedStaticMeshComponent'}, name=name)
-        SETP(c, {'StaticMesh': mp(MESH[name]), 'BodyInstance': NOCOL, 'PerInstanceSMData': inst})
+        SETP(c, {'StaticMesh': mp(MESH[name]), 'BodyInstance': col(name), 'PerInstanceSMData': inst})
         out[name] = len(inst)
     # mossy log over the fallen trunk (trunk keeps its collision but is hidden)
     trunk = find('Env_FallenTrunk')
@@ -130,10 +134,11 @@ def run():
         cm = {'refPath': C + 'CrateMesh_GEN_VARIABLE'}
     else:
         cm = T('actor.ActorTools.add_component', owner=cdo, component_type={'refPath': '/Script/Engine.StaticMeshComponent'}, name='CrateMesh')
-        T('actor.ActorTools.set_parent_component', component=cm, parent={'refPath': C + 'Box_GEN_VARIABLE'})
-    # Box is a centred 100-unit cube scaled 0.8 -> child offsets are in box-local units
-    SETP(cm, {'StaticMesh': mp(CRATE), 'BodyInstance': NOCOL, 'RelativeLocation': {'x': 0, 'y': 0, 'z': -50},
-              'RelativeScale3D': {'x': 2.1, 'y': 3.85, 'z': 4.35}})
+    # attached to the actor root (the actor follows the Box every tick in SyncToBox);
+    # parenting it under the hidden Box made it invisible in play
+    T('actor.ActorTools.set_parent_component', component=cm, parent={'refPath': C + 'DefaultSceneRoot_GEN_VARIABLE'})
+    SETP(cm, {'StaticMesh': mp(CRATE), 'BodyInstance': NOCOL, 'RelativeLocation': {'x': 0, 'y': 0, 'z': 0},
+              'RelativeScale3D': {'x': 1.68, 'y': 3.08, 'z': 3.48}})
     for n in ['Box', 'BandTop', 'BandBot', 'Brace', 'BraceB']:
         SETP({'refPath': C + n + '_GEN_VARIABLE'}, {'bVisible': False})
     T('blueprint.BlueprintTools.compile_blueprint', blueprint={'refPath': BP})
