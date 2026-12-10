@@ -1,0 +1,55 @@
+; BP_IntroReveal EventGraph (write with BlueprintTools.write_graph_dsl on
+; /Game/DrownedGrove/Blueprints/BP_IntroReveal.BP_IntroReveal:EventGraph).
+; Chapter I opening: only when the kid starts near the PlayerStart (x < -3200, i.e. not a
+; checkpoint resume). Holds black for 1.4 s, fades in over 3.5 s close on Wren (arm 300,
+; low pitch), pulls back and up to reveal the valley (arm 2700, socket z 470) from 4.5 s to
+; 11 s, then settles to the gameplay framing (arm 1000, pitch -13, yaw -80, socket z 170)
+; by 14 s and stops touching the camera.
+(event EventBeginPlay
+  (Variables|Default|SetT 0.0)
+  (Variables|Default|SetDecided false)
+  (Variables|Default|SetActive false)
+  (Variables|Default|SetFadedIn false))
+
+(event EventTick (DeltaSeconds)
+  (if (not (Variables|Default|GetDecided))
+    (Utilities|IsValid (Game|GetPlayerPawn 0)
+      (:"Is Valid"
+        (Variables|Default|SetDecided true)
+        (Variables|Default|SetKid (Utilities|Casting|CastToBP_LanternKid (Game|GetPlayerPawn 0)))
+        (Variables|Default|SetActive (< (.x (Transformation|GetActorLocation (Game|GetPlayerPawn 0))) -3200.0)))
+      (:"Is Not Valid"))
+    (else
+      (if (Variables|Default|GetActive)
+        (Variables|Default|SetT (+ (Variables|Default|GetT) DeltaSeconds))
+        (bind t (Variables|Default|GetT))
+        (bind boom (Class|BPLanternKid|GetCameraBoom (Variables|Default|GetKid)))
+        (bind f1 (Math|Float|Clamp(Float) (/ (- t 1.4) 3.1) 0.0 1.0))
+        (bind f2 (Math|Float|Clamp(Float) (/ (- t 4.5) 6.5) 0.0 1.0))
+        (bind f3 (Math|Float|Clamp(Float) (/ (- t 11.0) 3.0) 0.0 1.0))
+        (bind p1 (* (* f1 f1) (- 3.0 (* 2.0 f1))))
+        (bind p2 (* (* f2 f2) (- 3.0 (* 2.0 f2))))
+        (bind p3 (* (* f3 f3) (- 3.0 (* 2.0 f3))))
+        (bind armA (+ 300.0 (* 60.0 p1)))
+        (bind armB (+ armA (* (- 2700.0 armA) p2)))
+        (bind armC (+ armB (* (- 1000.0 armB) p3)))
+        (bind pitB (+ -5.0 (* -14.0 p2)))
+        (bind pitC (+ pitB (* (- -13.0 pitB) p3)))
+        (bind zB (+ 110.0 (* 360.0 p2)))
+        (bind zC (+ zB (* (- 170.0 zB) p3)))
+        (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength armC)
+        (Class|SpringArmComponent|SetSocketOffset :self boom :SocketOffset (Math|Vector|MakeVector 0.0 0.0 zC))
+        (Transformation|SetRelativeRotation :self boom :NewRotation (Math|Rotator|MakeRotator 0.0 pitC -80.0) :bSweep false :bTeleport true)
+        (if (< t 1.4)
+          (CameraFades|StartCameraFade :self (Game|GetPlayerCameraManager 0) :FromAlpha 1.0 :ToAlpha 1.0 :Duration 0.1 :bHoldWhenFinished true)
+          (elif (not (Variables|Default|GetFadedIn))
+            (Variables|Default|SetFadedIn true)
+            (CameraFades|StartCameraFade :self (Game|GetPlayerCameraManager 0) :FromAlpha 1.0 :ToAlpha 0.0 :Duration 3.5 :bHoldWhenFinished false)
+            (else)))
+        (if (>= t 14.0)
+          (Variables|Default|SetActive false)
+          (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength 1000.0)
+          (Class|SpringArmComponent|SetSocketOffset :self boom :SocketOffset (Math|Vector|MakeVector 0.0 0.0 170.0))
+          (Transformation|SetRelativeRotation :self boom :NewRotation (Math|Rotator|MakeRotator 0.0 -13.0 -80.0) :bSweep false :bTeleport true)
+          (else))
+        (else)))))

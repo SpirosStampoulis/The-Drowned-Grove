@@ -18,3 +18,11 @@ Thumbs.db
 
 # Reference trailer video (not part of the game)
 *.mp4
+
+# Third-party Fab packs: re-download from Fab (not ours to redistribute; ~5 GB).
+# Essential_Ambience_SK is a Personal-only licence; Into_Insanity_Vol_1 is music.
+Content/Fab/
+Content/Megaplant_Library/
+Content/RockSample/
+Content/Into_Insanity_Vol_1/
+Content/Essential_Ambience_SK/
