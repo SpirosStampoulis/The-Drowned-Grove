@@ -27,7 +27,7 @@ A floating **E** appears above anything you can use when you are close enough.
 | **Brazier** | Press **E** to light it with the lantern. It stays lit and powers its link. |
 | **Gate** | A dark slab that slides up and out of the way when powered. Some gates need two inputs. |
 | **Moth platform** | Invisible until powered. Then it glows and becomes solid ground. |
-| **Reeds** | Crouch (**Ctrl**) inside a clump of reeds to be hidden from the Netkeeper and the owl. |
+| **Reeds** | Crouch (**Ctrl**) inside a clump of reeds to be hidden from the Netkeeper. |
 | **The Dark** | A black shape that rises and chases you. If it touches you, you go back to the last checkpoint. |
 
 ---
@@ -90,21 +90,24 @@ A floating **E** appears above anything you can use when you are close enough.
 
 ## Chapter III — The Owl's Mire (`L_Ch3_Mire`)
 
-**Setting:** a swamp crossed by a long fallen log, under twisted branch arches. A great owl watches from above.
-**Goal:** cross the log without being seen, and open the exit gate.
+**Setting:** a swamp crossed by a long fallen log, under a twisted branch arch. The log has snapped in the middle, leaving a gap of dark water. A great owl watches from a dead tree behind it; it is scenery only and can no longer catch you (`Lethal` is off on the Owl).
+**Goal:** bridge the broken log and open the exit gate.
 
-**How the owl works:** it repeats a 6-second cycle.
-- **0–2.8 s:** calm. You are safe to move.
-- **2.8 s:** warning. Its eyes begin to glow.
-- **3.6–6 s:** gaze. If you are anywhere on the log and **not** crouched inside reeds, it sees you and you go back to the checkpoint.
+**Pieces:**
+- **Mossy stump** (x 7400, top at 160) at the start, with the **lever** on top. Too high to jump onto from the log.
+- **Crate** (x 7950) on the log.
+- **Moth bridge** over the gap (x 8950–9350). It fades in when the lever is pulled.
+- **Pressure plate** (x 9650) and the **gate** (x 9950) past the gap. The plate opens the gate while something heavy rests on it.
 
 **Solution:**
-1. Wait at the start for the owl to finish a gaze.
-2. Run to the first clump of reeds as soon as the calm part begins.
-3. When the eyes start glowing, stop inside the reeds and hold **Ctrl**. Standing in the reeds is not enough; you must be crouched.
-4. When the gaze ends, run to the next clump. There are four clumps along the log.
-5. Between the third and fourth clumps is the exit lever. Pull it with **E** during a calm moment, then hide in the fourth clump before the gaze.
-6. The gate at the end of the log opens. Walk through it to finish the chapter.
+1. Grab the crate (**E**) and pull it left until it stops against the stump.
+2. Let go, jump onto the crate, then onto the stump.
+3. Pull the lever (**E**). Moths gather over the gap into a glowing bridge.
+4. Jump down, grab the crate again and push or pull it right across the bridge.
+5. Leave it on the round plate past the gap. The gate rises.
+6. Walk through the gate to finish the chapter.
+
+The layout is built by `Tools/build_ch3_mire.py`; run it after any `build_chapters.py` rebuild.
 
 ---
 
@@ -138,3 +141,4 @@ If the Dark catches you, you restart at the last checkpoint and the Dark resets.
   - `BP_PressurePlate` / `BP_Brazier`: `Target`.
   - `BP_Chaser`: `ActivateX`, `StopX`, `Speed`.
   - `BP_Crate`: `DebugPressE` is a testing switch. Ticking it during Play acts like pressing E once.
+  - `BP_LanternKid`: `DebugCrouch` is a testing switch. Ticking it during Play keeps the kid crouched.
