@@ -3,7 +3,7 @@
 ; Chapter I opening: only when the kid starts near the PlayerStart (x < -3200, i.e. not a
 ; checkpoint resume). Holds black for 1.4 s, fades in over 3.5 s close on Wren (arm 300,
 ; low pitch), pulls back and up to reveal the valley (arm 2700, socket z 470) from 4.5 s to
-; 11 s, then settles to the gameplay framing (arm 1000, pitch -13, yaw -80, socket z 170)
+; 11 s, then settles back to the kid's own camera framing (CameraBoom arm length and socket z, read at start; pitch -13, yaw -80)
 ; by 14 s and stops touching the camera.
 (event EventBeginPlay
   (Variables|Default|SetT 0.0)
@@ -17,6 +17,8 @@
       (:"Is Valid"
         (Variables|Default|SetDecided true)
         (Variables|Default|SetKid (Utilities|Casting|CastToBP_LanternKid (Game|GetPlayerPawn 0)))
+        (Variables|Default|SetHomeArm (Class|SpringArmComponent|GetTargetArmLength :self (Class|BPLanternKid|GetCameraBoom (Variables|Default|GetKid))))
+        (Variables|Default|SetHomeZ (.z (Class|SpringArmComponent|GetSocketOffset :self (Class|BPLanternKid|GetCameraBoom (Variables|Default|GetKid)))))
         (Variables|Default|SetActive (< (.x (Transformation|GetActorLocation (Game|GetPlayerPawn 0))) -3200.0)))
       (:"Is Not Valid"))
     (else
@@ -32,11 +34,11 @@
         (bind p3 (* (* f3 f3) (- 3.0 (* 2.0 f3))))
         (bind armA (+ 300.0 (* 60.0 p1)))
         (bind armB (+ armA (* (- 2700.0 armA) p2)))
-        (bind armC (+ armB (* (- 1000.0 armB) p3)))
+        (bind armC (+ armB (* (- (Variables|Default|GetHomeArm) armB) p3)))
         (bind pitB (+ -5.0 (* -14.0 p2)))
         (bind pitC (+ pitB (* (- -13.0 pitB) p3)))
         (bind zB (+ 110.0 (* 360.0 p2)))
-        (bind zC (+ zB (* (- 170.0 zB) p3)))
+        (bind zC (+ zB (* (- (Variables|Default|GetHomeZ) zB) p3)))
         (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength armC)
         (Class|SpringArmComponent|SetSocketOffset :self boom :SocketOffset (Math|Vector|MakeVector 0.0 0.0 zC))
         (Transformation|SetRelativeRotation :self boom :NewRotation (Math|Rotator|MakeRotator 0.0 pitC -80.0) :bSweep false :bTeleport true)
@@ -48,8 +50,8 @@
             (else)))
         (if (>= t 14.0)
           (Variables|Default|SetActive false)
-          (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength 1000.0)
-          (Class|SpringArmComponent|SetSocketOffset :self boom :SocketOffset (Math|Vector|MakeVector 0.0 0.0 170.0))
+          (Class|SpringArmComponent|SetTargetArmLength :self boom :TargetArmLength (Variables|Default|GetHomeArm))
+          (Class|SpringArmComponent|SetSocketOffset :self boom :SocketOffset (Math|Vector|MakeVector 0.0 0.0 (Variables|Default|GetHomeZ)))
           (Transformation|SetRelativeRotation :self boom :NewRotation (Math|Rotator|MakeRotator 0.0 -13.0 -80.0) :bSweep false :bTeleport true)
           (else))
         (else)))))

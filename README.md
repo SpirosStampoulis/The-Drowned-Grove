@@ -76,6 +76,7 @@ The Python scripts in `Tools/` rebuild or dress the levels. Run them in the edit
 | `build_ch1_shore.py`, `build_banks.py` | Chapter I layout and banks |
 | `build_ch3_mire.py` | Chapter III puzzle (stump, lever, crate, plate, gate) and the thick reed clumps. Run it twice, after `build_chapters.py` |
 | `dress_ground.py`, `dress_ground_cleanup.py` | Ground dressing: grass, moss, pebbles, roots |
+| `atmosphere.py` | "One place" look: height + volumetric fog matched to the ground, clouds off, dimmer sky, colour grade. Values in `LOOK`; run with a chapter map open (per-chapter values in `CHAPTERS`; applied to Chapters I and II) |
 | `dress_props.py` | Megascans props in Chapter I, the mossy log and the crate model. Upright props get collision. |
 | `bp_netstrike.dsl`, `bp_introreveal.dsl` | Blueprint graph sources for the boat-escape net strikes and the opening camera reveal |
 
