@@ -27,7 +27,7 @@ A floating **E** appears above anything you can use when you are close enough.
 | **Brazier** | Press **E** to light it with the lantern. It stays lit and powers its link. |
 | **Gate** | A dark slab that slides up and out of the way when powered. Some gates need two inputs. |
 | **Moth platform** | Invisible until powered. Then it glows and becomes solid ground. |
-| **Reeds** | Crouch (**Ctrl**) inside a clump of reeds to be hidden from the Netkeeper. |
+| **Reeds** | Crouch (**Ctrl**) inside a clump of reeds to be hidden from the Netkeeper (Chapter I). Chapter III has four thick clumps along the log. |
 | **The Dark** | A black shape that rises and chases you. If it touches you, you go back to the last checkpoint. |
 
 ---
@@ -90,24 +90,23 @@ A floating **E** appears above anything you can use when you are close enough.
 
 ## Chapter III — The Owl's Mire (`L_Ch3_Mire`)
 
-**Setting:** a swamp crossed by a long fallen log, under a twisted branch arch. The log has snapped in the middle, leaving a gap of dark water. A great owl watches from a dead tree behind it; it is scenery only and can no longer catch you (`Lethal` is off on the Owl).
-**Goal:** bridge the broken log and open the exit gate.
+**Setting:** a swamp crossed by a long fallen log, under a twisted branch arch. A great owl watches from a dead tree behind it; it is scenery only and can no longer catch you (`Lethal` is off on the Owl). Four thick clumps of reeds grow along the log; crouch (**Ctrl**) in one to hide.
+**Goal:** open the exit gate. It needs **two** things at once: the lever pulled, and the crate resting on the pressure plate.
 
 **Pieces:**
 - **Mossy stump** (x 7400, top at 160) at the start, with the **lever** on top. Too high to jump onto from the log.
 - **Crate** (x 7950) on the log.
-- **Moth bridge** over the gap (x 8950–9350). It fades in when the lever is pulled.
-- **Pressure plate** (x 9650) and the **gate** (x 9950) past the gap. The plate opens the gate while something heavy rests on it.
+- **Pressure plate** (x 9650) and the **gate** (x 9950, `Required` 2).
 
 **Solution:**
 1. Grab the crate (**E**) and pull it left until it stops against the stump.
 2. Let go, jump onto the crate, then onto the stump.
-3. Pull the lever (**E**). Moths gather over the gap into a glowing bridge.
-4. Jump down, grab the crate again and push or pull it right across the bridge.
-5. Leave it on the round plate past the gap. The gate rises.
+3. Pull the lever (**E**).
+4. Jump down, grab the crate again and take it right along the log.
+5. Leave it on the round plate. With the lever already pulled, the gate rises.
 6. Walk through the gate to finish the chapter.
 
-The layout is built by `Tools/build_ch3_mire.py`; run it after any `build_chapters.py` rebuild.
+The layout is built by `Tools/build_ch3_mire.py` (run it twice); run it after any `build_chapters.py` rebuild.
 
 ---
 
@@ -122,7 +121,7 @@ The layout is built by `Tools/build_ch3_mire.py`; run it after any `build_chapte
 3. Press **Space** to let go when it swings over the far ledge.
 4. Shortly after you land, **the Dark rises behind you** and starts chasing. It is slightly slower than you, so don't stop.
 5. Ahead is a closed gate with a lever just before it. Pull the lever with **E** without stopping for long; the gate opens quickly.
-6. Run through the gate toward the glowing orb. Reaching the light ends the game and returns you to the main menu.
+6. Run through the gate toward the glowing orb. Reaching the light ends the game: the screen fades out and the credits roll over the main-menu scene. When they finish (or you press **Esc**, **Space** or **Enter**), the main menu appears.
 
 If the Dark catches you, you restart at the last checkpoint and the Dark resets.
 

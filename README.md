@@ -28,6 +28,7 @@ Without them the maps still open, but those meshes and sounds will be missing.
 ## Playing
 
 - The game starts at the main menu (`L_MainMenu`), with **New Game**, **Continue** and **Chapters**.
+- Finishing Chapter IV rolls the credits (`WBP_Credits`, started by the `CreditsRunner` actor in `L_MainMenu`), then shows the main menu.
 - In the editor, **Play** runs the level that is open. Open `Content/DrownedGrove/Maps/L_MainMenu` to start at the menu, or open a chapter map to test that chapter directly.
 
 | Key | Action |
@@ -45,7 +46,7 @@ Without them the maps still open, but those meshes and sounds will be missing.
 |---|---|---|
 | I | `L_Ch1_Shore` | The drowned shore: the Netkeeper, the hut crate and the boat escape |
 | II | `L_Ch2_Hollow` | The hollow roots: braziers, moth platforms, the mushroom pit, crate and plate |
-| III | `L_Ch3_Mire` | The owl's mire: bridging the broken log with a crate, a lever and moths |
+| III | `L_Ch3_Mire` | The owl's mire: a crate, a stump lever and a plate open the gate |
 | IV | `L_Ch4_Falls` | The falls: the chasm swing and the light |
 
 You unlock a chapter by finishing the one before it. Checkpoints save your progress for **Continue**.
@@ -73,7 +74,7 @@ The Python scripts in `Tools/` rebuild or dress the levels. Run them in the edit
 |---|---|
 | `build_chapters.py` | Builds the four chapter maps from `L_DrownedGrove`: x-ranges, start points, puzzle actors and their links |
 | `build_ch1_shore.py`, `build_banks.py` | Chapter I layout and banks |
-| `build_ch3_mire.py` | Chapter III broken-log puzzle (stump, lever, moth bridge, crate, plate, gate). Run it after `build_chapters.py` |
+| `build_ch3_mire.py` | Chapter III puzzle (stump, lever, crate, plate, gate) and the thick reed clumps. Run it twice, after `build_chapters.py` |
 | `dress_ground.py`, `dress_ground_cleanup.py` | Ground dressing: grass, moss, pebbles, roots |
 | `dress_props.py` | Megascans props in Chapter I, the mossy log and the crate model. Upright props get collision. |
 | `bp_netstrike.dsl`, `bp_introreveal.dsl` | Blueprint graph sources for the boat-escape net strikes and the opening camera reveal |
